@@ -9,6 +9,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Unpack overlay.zip (so you only have to upload that one file)
+        run: |
+          if [ ! -d engine ] && [ -f overlay.zip ]; then
+            unzip -q -o overlay.zip
+            echo "unpacked overlay.zip"
+          fi
+
       - name: Check the repo layout
         run: |
           for d in engine android tools project; do
