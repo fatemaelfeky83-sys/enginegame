@@ -9,6 +9,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check the repo layout
+        run: |
+          for d in engine android tools project; do
+            test -d "$d" || { echo "::error::folder '$d' is missing at the top of the repo. Files in the repo root:"; ls -la; exit 1; }
+          done
+
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
 
@@ -29,7 +35,6 @@ jobs:
           test -d "$NDK" || { echo "::error::NDK not found"; exit 1; }
           echo "NDK=$NDK" >> $GITHUB_ENV
           ls $ANDROID_HOME/platforms $ANDROID_HOME/build-tools || true
-          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
 
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.9" }
